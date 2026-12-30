@@ -2,13 +2,9 @@ import type { CSSProperties } from 'react'
 import type { TaskKey } from '@/lib/site-config'
 
 /*
-  Yelp-style task surfaces.
-
-  Every task (archive + detail) now shares one cohesive premium identity:
-  clean white surfaces, the signature Yelp red accent, hairline gray borders
-  and a single crisp sans-serif — exactly like Yelp. Per-task copy (kicker /
-  note) still varies so each section keeps a little voice, but the visual
-  language is unified. Tokens are delivered via CSS variables (`--tk-*`).
+  Task surfaces (archive + detail) share the dashboard look: grey canvas, white
+  square cards, apricot fills and a darker apricot for text and icons. Only the
+  copy (kicker / note) differs per task. Tokens are delivered via `--tk-*`.
 */
 
 export type TaskTheme = {
@@ -25,31 +21,35 @@ export type TaskTheme = {
   text: string
   muted: string
   line: string
+  /** accent for text and icons */
   accent: string
+  /** accent for button backgrounds, pairs with onAccent */
+  fill: string
   accentSoft: string
   onAccent: string
   glow: string
   radius: string
 }
 
-const YELP_FONT = "'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif"
+const FONT = "var(--font-inter), system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif"
 
-// Shared Yelp palette — every task inherits this; only kicker/note differ.
+// Shared palette: every task inherits this; only kicker/note differ.
 const base = {
   dark: false,
-  fontDisplay: YELP_FONT,
-  fontBody: YELP_FONT,
-  bg: '#ffffff',
+  fontDisplay: FONT,
+  fontBody: FONT,
+  bg: '#f7f7f8',
   surface: '#ffffff',
-  raised: '#f7f7f7',
-  text: '#1a1a1a',
-  muted: '#6b6b6b',
-  line: '#e6e6e6',
-  accent: '#d32323',
-  accentSoft: '#fdecec',
-  onAccent: '#ffffff',
-  glow: 'rgba(211,35,35,0.06)',
-  radius: '0.75rem',
+  raised: '#f1f1f3',
+  text: '#23222f',
+  muted: '#6a6976',
+  line: '#dcdce2',
+  accent: '#a84a12',
+  fill: '#f9a96b',
+  accentSoft: '#fdeee2',
+  onAccent: '#23222f',
+  glow: 'rgba(249,169,107,0.1)',
+  radius: '2px',
 } satisfies Omit<TaskTheme, 'kicker' | 'note'>
 
 export const taskThemes: Record<TaskKey, TaskTheme> = {
@@ -77,6 +77,7 @@ export function taskThemeStyle(task: TaskKey): CSSProperties {
     '--tk-muted': t.muted,
     '--tk-line': t.line,
     '--tk-accent': t.accent,
+    '--tk-fill': t.fill,
     '--tk-accent-soft': t.accentSoft,
     '--tk-on-accent': t.onAccent,
     '--tk-glow': t.glow,
@@ -84,7 +85,7 @@ export function taskThemeStyle(task: TaskKey): CSSProperties {
     // Re-point the shared article-body accent vars so post HTML (headings,
     // links) inherits this task's accent instead of the global site accent.
     '--slot4-accent': t.accent,
-    '--slot4-accent-fill': t.accent,
+    '--slot4-accent-fill': t.fill,
     '--editable-font-display': t.fontDisplay,
     '--editable-font-body': t.fontBody,
     fontFamily: t.fontBody,

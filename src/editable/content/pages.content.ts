@@ -3,11 +3,11 @@ import { slot4BrandConfig } from '@/editable/theme/brand.config'
 export const pagesContent = {
   home: {
     metadata: {
-      title: 'Stories, visuals, and discoverable content',
-      description: 'Explore articles, images, listings, and curated posts through a cleaner reading-first experience.',
-      openGraphTitle: 'Stories, visuals, and discoverable content',
-      openGraphDescription: 'Discover articles, visual posts, and connected content through a calmer reading-first experience.',
-      keywords: ['story platform', 'article site', 'visual content', 'content discovery'],
+      title: 'Business listings and PDF documents',
+      description: 'Discover business listings and read or download PDF documents, updated as new posts are published.',
+      openGraphTitle: 'Business listings and PDF documents',
+      openGraphDescription: 'Discover business listings and read or download PDF documents.',
+      keywords: ['business listings', 'business directory', 'pdf library', 'documents'],
     },
     hero: {
       badge: 'Latest stories and visuals',
@@ -53,32 +53,32 @@ export const pagesContent = {
   },
   about: {
     badge: 'Our Story',
-    title: 'A calmer, clearer way to explore content.',
-    description: `${slot4BrandConfig.siteName} is built to make long-form reading, visual discovery, and supporting resources feel like one unified experience.`,
+    title: 'Businesses and documents in one place.',
+    description: `${slot4BrandConfig.siteName} brings business listings and PDF documents together in one place that is easy to search and browse.`,
     paragraphs: [
-      'Instead of splitting everything into disconnected pages, the platform keeps related content easy to move through and easy to understand.',
-      'Whether someone starts with an article, listing, image post, or resource page, they can continue exploring without losing context.',
+      'Each listing gathers the details a business has shared, such as its location, phone number and website.',
+      'Each document has its own page with a description and a link to open or download the file.',
     ],
     values: [
       {
-        title: 'Reading-first experience',
-        description: 'We prioritize clarity, pacing, and structure so people can read, browse, and discover without noise.',
+        title: 'Find it quickly',
+        description: 'Search by keyword, or narrow the results by category and content type.',
       },
       {
-        title: 'Connected content surfaces',
-        description: 'Articles, visual posts, listings, resources, and profiles stay connected so discovery feels natural across the site.',
+        title: 'Keep what matters',
+        description: 'Bookmark any post with the heart icon and come back to it later in the same browser.',
       },
       {
-        title: 'Simple and trustworthy',
-        description: 'We focus on clean navigation and clear page structure to help visitors find useful content faster.',
+        title: 'Get in touch',
+        description: 'Use the contact page for corrections, new listings or questions about a post.',
       },
     ],
   },
   contact: {
     eyebrow: `Contact ${slot4BrandConfig.siteName}`,
-    title: 'A support page that matches the product, not a generic contact form.',
-    description: 'Tell us what you are trying to publish, fix, or launch. We will route it through the right lane instead of forcing every request into the same support bucket.',
-    formTitle: 'Send a message',
+    title: 'Send us a message',
+    description: 'Ask a question, suggest a listing or document, or report something that needs correcting.',
+    formTitle: 'Your message',
   },
 
   search: {
@@ -90,35 +90,35 @@ export const pagesContent = {
       badge: 'Search the archive',
       title: 'Find stories, listings, visuals, and resources faster.',
       description: 'Use keywords, categories, and content types to discover posts from every active section of the site.',
-      placeholder: 'Search by keyword, topic, category, or title',
+      placeholder: 'Search by title, keyword or author',
     },
     resultsTitle: 'Latest searchable content',
   },
   create: {
     metadata: {
       title: 'Create',
-      description: 'Create and submit new content for the site.',
+      description: 'Write a post draft.',
     },
     locked: {
       badge: 'Creator access',
-      title: 'Login to create new content.',
-      description: 'Use your account to open the publishing workspace and create posts for the active sections of this site.',
+      title: 'Log in to write',
+      description: 'Drafts are kept in this browser, under the account you create here.',
     },
     hero: {
-      badge: 'Publishing workspace',
-      title: 'Create content for every active section.',
-      description: 'Choose the content type, add details, and prepare a clean post with images, links, summary, and body content.',
+      badge: 'Write',
+      title: 'Write a draft',
+      description: 'Choose a content type and add the details. The draft is saved in this browser and is not published to the site.',
     },
     formTitle: 'Content details',
-    submitLabel: 'Submit content',
-    successTitle: 'Content submitted successfully.',
+    submitLabel: 'Save draft',
+    successTitle: 'Draft saved in this browser.',
   },
   auth: {
     login: {
       metadataDescription: 'Login page for this site.',
       badge: 'Member access',
-      title: 'Welcome back to your publishing space.',
-      description: 'Login to continue browsing, managing submissions, and creating new content from your account.',
+      title: 'Welcome back',
+      description: 'Log in to write and save drafts. Accounts are kept in this browser only.',
       formTitle: 'Login',
       submitLabel: 'Continue',
       noAccount: 'No account matched these details. Create an account first, then login.',
@@ -128,8 +128,8 @@ export const pagesContent = {
     signup: {
       metadataDescription: 'Signup page for this site.',
       badge: 'Site access',
-      title: 'Create your account and start publishing.',
-      description: 'Create an account to access the publishing workspace, save details, and submit content through the site.',
+      title: 'Create an account',
+      description: 'An account lets you write and save drafts. It is kept in this browser only.',
       formTitle: 'Create account',
       submitLabel: 'Create account',
       passwordShort: 'Use at least 4 characters for the password.',

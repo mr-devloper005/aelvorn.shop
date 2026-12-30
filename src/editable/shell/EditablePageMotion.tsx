@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
+import { Streamed } from '@/editable/shell/EditableMain'
 
 /*
   Wraps the page content so the premium "post open" entry animation
@@ -13,7 +14,7 @@ export function EditablePageMotion({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   return (
     <div key={pathname} className="editable-enter min-h-0 flex-1">
-      {children}
+      <Streamed>{children}</Streamed>
     </div>
   )
 }
